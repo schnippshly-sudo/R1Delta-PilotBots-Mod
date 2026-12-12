@@ -1,3 +1,6 @@
+> **Archived upstream documentation:** This file preserves lcvb1997's original Pilot Bots 2.1.7 README and changelog for attribution and historical reference. Its old installer, R1Delta version, and compatibility instructions are obsolete for this fork. Use the [current fork README](../README.md) and download the installer from [this fork's Releases](https://github.com/schnippshly-sudo/R1Delta-PilotBots-Mod/releases/latest).
+
+---
 > Historical upstream README retained from the original Pilot Bots 2.1.7 source. Its old installer and R1Delta version notes do not describe this fork's v5.1.1 compatibility release. Use the current repository README and compat/r1delta-5.1.1/README.md for current instructions.
 
 # Pilot Bots for R1Delta

@@ -1,25 +1,48 @@
-# Pilot Bots 2.1.7 for R1Delta 5.1.1
+# Pilot Bots for R1Delta — Updated Compatibility Fork
 
-This fork keeps the original Pilot Bots 2.1.7 work by lcvb1997 and adds a compatibility port for the R1Delta 5.1.1 client. The compatibility work is maintained separately under compat/r1delta-5.1.1; the upstream commit history and license are preserved.
+**Compatibility:** R1Delta client **v5.1.1** · Titanfall 1 · Windows x64 · listen-hosted private matches
 
-## Install and remove
+This independently maintained fork ports the original Pilot Bots mod to the newer R1Delta architecture and provides an updated installer. The original bot AI and gameplay were created by **lcvb1997**; this fork does not claim authorship of that work. See the [upstream project](https://github.com/lcvb1997/R1Delta-PilotBots-Mod) and its preserved [original README and changelog](docs/upstream-pilotbots-2.1.7-README.md).
 
-Download the release archive and follow the [R1Delta 5.1.1 instructions](compat/r1delta-5.1.1/README.md). The package contains the prebuilt native module, add-on scripts and resources, installer, repair path, uninstaller, and license notices. It does not include Titanfall game files.
+## Download and install
 
-The installer detects common R1Delta and Titanfall locations, prompts when it finds more than one, and accepts explicit paths for nonstandard installations. It verifies the R1Delta 5.1.1 version and recorded binary hashes before writing. It backs up the original SDK DLL and refuses to overwrite a modified PilotBotsCompat add-on.
+Get the standalone installer archive from [this fork's Releases](https://github.com/schnippshly-sudo/R1Delta-PilotBots-Mod/releases/latest). It includes the prebuilt native module, scripts, resources, installer, repair support, uninstaller, and license notices. It does not include Titanfall game files or require a compiler.
 
-## Compatibility and runtime validation
+1. Extract the release ZIP and close R1Delta.
+2. Double-click `Install-PilotBotsCompat.cmd`. It detects common client/content folders, verifies the supported v5.1.1 version and binary hashes, and backs up the original R1Delta DLL.
+3. Launch R1Delta. If needed, enable PilotBotsCompat in the Mods screen. In a private match, set bot count and lethality under Match Settings.
 
-Supported baseline: Windows x64, R1Delta client 5.1.1, Titanfall 1 content. Runtime validation was performed on Angel City in Attrition with 10 Pilot Bots at Normal lethality. The clean release DLL matches the tested DLL hash recorded in the package manifest.
+For repair, run `Install-PilotBotsCompat.cmd -Repair`. To uninstall, run `Uninstall-PilotBotsCompat.cmd`; it restores the backed-up DLL and removes only the managed add-on. See the [installer guide](compat/r1delta-5.1.1/README.md) for custom paths and details.
 
-Validation observed server VM and native/script initialization, fake-client bot spawning, node-graph navigation and detours, rooftop jumps, targeting, combat, deaths, respawns, and advancing match time and score. This is a listen-hosted private match. One server script exception was logged when `PlayerMelee_ExecutionEndTarget()` ran while melee execution target mode was 0; the match and bot activity continued, but its effect was not isolated. Other maps, modes, campaign transitions, Frontier Overhaul combinations, dedicated servers, and later R1Delta versions are not claimed as validated.
+## What this fork changes
 
-## Compatibility changes
+The port restores compatibility with R1Delta v5.1.1; it does not replace or claim the original AI implementation.
 
-The native patch registers the 2.1.7 Pilot Bots functions through the R1Delta 5.1.1 server VM interfaces, creates fake player clients through the current bot manager, and applies bot commands through the current movement wrapper. The separate PilotBotsCompat add-on contains the 2.1.7 bot scripts and the matching R1Delta 5.1.1 menu and script integrations.
+- The native integration registers Pilot Bots functions through the v5.1.1 server VM interfaces and callbacks.
+- Bot creation uses the current R1Delta bot manager and fake-client/player-slot interfaces; bot commands use the current movement wrapper.
+- The `PilotBotsCompat` add-on carries the original 2.1.7 bot scripts with the R1Delta-compatible server script entry points, settings, menus, and localization integration.
+- The standalone PowerShell installer detects installations, checks supported version and file hashes, backs up the original DLL, supports repair, and uninstalls only managed files.
+- A pinned R1Delta source patch and build procedure document how to reproduce the native module.
 
-The original Pilot Bots implementation and history remain in this repository; the original 2.1.7 README is preserved at [docs/upstream-pilotbots-2.1.7-README.md](docs/upstream-pilotbots-2.1.7-README.md). The native compatibility patch, source build procedure, add-on payload, installer, and [release changelog](compat/r1delta-5.1.1/CHANGELOG.md) are in compat/r1delta-5.1.1.
+## Verified behavior and limits
 
-## License and attribution
+**Port validation:** one isolated R1Delta v5.1.1 client hosted Angel City / Attrition with 10 bots at Normal lethality. The run showed native and script initialization, bot spawning, node-graph navigation, detours and jumps, targeting, combat, deaths, respawns, and advancing match time and score. This establishes validation for that private-match configuration only.
 
-Pilot Bots is distributed under GPL-3.0; see LICENSE.md. The compatibility port is marked as a separate contribution. R1Delta source and third-party notices are included in compat/r1delta-5.1.1/licenses/r1delta. See the original [Pilot Bots project](https://github.com/lcvb1997/R1Delta-PilotBots-Mod) for its upstream history and credits.
+The mod's broader modes and AI behaviors come from the upstream Pilot Bots 2.1.7 project; they were not newly validated by this port. Other maps and modes, campaign transitions, dedicated servers, Frontier Overhaul combinations, long-duration stability, and R1Delta versions after v5.1.1 are unverified. The test log recorded one `PlayerMelee_ExecutionEndTarget()` exception while melee execution target mode was 0; bot activity continued, but its gameplay effect was not isolated.
+
+## Compatibility changelog
+
+- **R1Delta v5.1.1 compatibility release:** updated native VM integration, bot-manager/player creation and movement interfaces; added compatible server scripts, match settings and menu integration; supplied a standalone install/repair/uninstall package; removed temporary native diagnostics from the release build.
+- No new bot behaviors or balance changes are claimed in this port.
+
+## Upstream Changelog
+
+The original Pilot Bots 2.1.7 and earlier changelog is preserved in the [upstream README](docs/upstream-pilotbots-2.1.7-README.md#changelog). Those entries describe the original project and are not claims of new work or validation by this fork.
+
+## Build from source
+
+End users can use the prebuilt module in the release archive. To reproduce it, use Visual Studio 2022 Build Tools with MSVC v143 x64, a Windows SDK, CMake, and Ninja; clone R1Delta with submodules, check out pinned commit `6f9d3ce78f0f9a4f21f191a739813306d487c397`, then run `Build-PilotBotsCompat.ps1 -R1DeltaSourceRoot <path>`. The script applies `patches/r1delta-v5.1.1.patch` and builds the native module. Full steps and hashes are in [compat/r1delta-5.1.1](compat/r1delta-5.1.1/README.md).
+
+## Attribution and license
+
+Original Pilot Bots implementation: **lcvb1997**, distributed under GPL-3.0; see [LICENSE.md](LICENSE.md). This fork's R1Delta compatibility changes are a separate contribution. R1Delta and third-party license notices are included under `compat/r1delta-5.1.1/licenses/`.

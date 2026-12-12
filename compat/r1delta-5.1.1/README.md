@@ -1,6 +1,6 @@
-# Pilot Bots 2.1.7 — R1Delta 5.1.1 compatibility release
+# Pilot Bots for R1Delta — v5.1.1 Compatibility Port
 
-This folder contains the compatibility source and release installer. Original Pilot Bots code is by lcvb1997 and remains GPL-3.0. The R1Delta integration patch and merged add-on changes are the separate compatibility contribution in this fork.
+This independently maintained fork ports the original Pilot Bots 2.1.7 by lcvb1997 to R1Delta v5.1.1. The original bot AI is upstream work; the native runtime integration, script compatibility, and deployment tooling are this fork’s contribution. Download the release archive from [this fork’s Releases](https://github.com/schnippshly-sudo/R1Delta-PilotBots-Mod/releases/latest).
 
 See [CHANGELOG.md](CHANGELOG.md) for this compatibility release's changes and the exact runtime validation scope.
 
