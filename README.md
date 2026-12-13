@@ -1,6 +1,6 @@
 # Pilot Bots for R1Delta — Updated Compatibility Fork
 
-**Compatibility:** R1Delta client **v5.1.1** · Titanfall 1 · Windows x64 · listen-hosted private matches
+**Compatibility:** R1Delta client **v5.1.1** · Titanfall 1 · Windows x64 · listen-hosted private matches · up to **11 bots**
 
 This independently maintained fork ports the original Pilot Bots mod to the newer R1Delta architecture and provides an updated installer. The original bot AI and gameplay were created by **lcvb1997**; this fork does not claim authorship of that work. See the [upstream project](https://github.com/lcvb1997/R1Delta-PilotBots-Mod) and its preserved [original README and changelog](docs/upstream-pilotbots-2.1.7-README.md).
 
@@ -26,13 +26,20 @@ The port restores compatibility with R1Delta v5.1.1; it does not replace or clai
 
 ## Verified behavior and limits
 
-**Port validation:** one isolated R1Delta v5.1.1 client hosted Angel City / Attrition with 10 bots at Normal lethality. The run showed native and script initialization, bot spawning, node-graph navigation, detours and jumps, targeting, combat, deaths, respawns, and advancing match time and score. This establishes validation for that private-match configuration only.
+**Runtime validation:** one isolated R1Delta v5.1.1 client hosted Angel City / Attrition with 10 bots at Normal lethality. The run showed native and script initialization, bot spawning, node-graph navigation, detours and jumps, targeting, combat, deaths, respawns, and advancing match time and score. The 11-bot setting was added later and is statically verified only; it has not been runtime-tested.
 
 The mod's broader modes and AI behaviors come from the upstream Pilot Bots 2.1.7 project; they were not newly validated by this port. Other maps and modes, campaign transitions, dedicated servers, Frontier Overhaul combinations, long-duration stability, and R1Delta versions after v5.1.1 are unverified. The test log recorded one `PlayerMelee_ExecutionEndTarget()` exception while melee execution target mode was 0; bot activity continued, but its gameplay effect was not isolated.
+
+The 11-bot setting uses the existing 12-player playlist limit for one human and eleven bots. Lower counts keep a slot available for another human; the game player limit is unchanged.
+
+### Game-mode menu investigation
+
+The installed R1Delta v5.1.1 `menu_mode_select.nut` matches official [CORE revision `a4b3b4d793e0b483356d9ccea1e50f923f4b49d5`](https://github.com/r1delta/CORE/commit/a4b3b4d793e0b483356d9ccea1e50f923f4b49d5) in content. PilotBotsCompat overrides the script to connect its match-setting controls; comparison shows the mode list is unchanged. No modes or variants are made inaccessible by the current override. The retained entries are campaign carousel and playlists; Attrition/Fireteam; Capture Point; CTF/CTT; Co-op; SCV; Survival/Survival Trios; TDM/TFFA variants; MFD variants; LTS/WLTS; TDM/PS/LF; and FFA/GG/BCE/WFFA. Retain the menu override based on the matching CORE file while it supplies Pilot Bots settings; do not substitute the older upstream menu.
 
 ## Compatibility changelog
 
 - **R1Delta v5.1.1 compatibility release:** updated native VM integration, bot-manager/player creation and movement interfaces; added compatible server scripts, match settings and menu integration; supplied a standalone install/repair/uninstall package; removed temporary native diagnostics from the release build.
+- **2.1.8 compatibility update:** raises the private-match bot limit to 11 and lets the explicit 11-bot setting use all 12 existing player slots. No new modes or bot behaviors are added. The new setting is not runtime-tested.
 - No new bot behaviors or balance changes are claimed in this port.
 
 ## Upstream Changelog

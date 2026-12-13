@@ -510,7 +510,7 @@ function UpdateMappedConVarFromPlaylist( conVarName, useBase = false  )
 
 // Pilot Bots match settings are stored in the active playlist and transmitted
 // through the lobby's PilotBotsSetting callback.
-const PILOTBOTS_PM_COUNT_MAX = 10
+const PILOTBOTS_PM_COUNT_MAX = 11
 const PILOTBOTS_PM_COUNT_DEFAULT = 10
 
 function UpdateBotConVarsFromPlaylist( useBase = false )

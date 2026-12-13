@@ -6,7 +6,7 @@
 // mod ships its own _lobby.nut. Same checks as the lobby's UpdatePrivateMatchSetting.
 //=========================================================
 
-const PILOTBOTS_SETTING_COUNT_MAX = 10
+const PILOTBOTS_SETTING_COUNT_MAX = 11
 
 function PilotBots_ClientCommand_Setting( player, ... )
 {

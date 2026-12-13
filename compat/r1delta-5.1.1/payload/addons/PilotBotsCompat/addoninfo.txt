@@ -1,8 +1,8 @@
 "AddonInfo"
 {
-    "addontitle" "Pilot Bots 2.1.7 - R1Delta 5.1.1 Compatibility"
+    "addontitle" "Pilot Bots 2.1.8 - R1Delta 5.1.1 Compatibility"
     "addondescription" "Player-slot Pilot Bots for private R1Delta 5.1.1 matches."
-    "addonversion" "2.1.7-r1d5.1.1"
+    "addonversion" "2.1.8-r1d5.1.1"
     "addonauthor" "Pilot Bots compatibility port"
     "addonlocalization" "resource/pilotbots_%language%.txt"
     "addonContent_Script" "1"

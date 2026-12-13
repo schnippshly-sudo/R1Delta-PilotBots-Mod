@@ -18,7 +18,7 @@ $AddonPayload = Join-Path $PSScriptRoot 'payload\addons\PilotBotsCompat'
 $NativePayload = Join-Path $PSScriptRoot 'payload\native\r1delta.dll'
 $OutputRoot = Join-Path $BuildRoot 'output'
 $VersionHeader = Join-Path $R1DeltaSourceRoot 'src\public\r1dversion.h'
-$ExpectedAddonHash = 'f338715632abcf2fcaf6e670fe8006e60f8a52558da1754384737717c47342be'
+$ExpectedAddonHash = 'c53c17589c39b91a2ac149b5e30b0ea1d1f6d323dd0d88bde438a8084db74f5b'
 
 function Get-TreeSha256([string]$Path) {
 	$base = (Resolve-Path -LiteralPath $Path).Path.TrimEnd('\')

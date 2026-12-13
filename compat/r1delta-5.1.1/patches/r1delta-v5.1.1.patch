@@ -248,7 +248,7 @@ index 0000000..b302f1d
 +{
 +constexpr int MAX_PILOTBOT_SLOTS = 128;
 +constexpr size_t MAX_PILOTBOT_NAME_LENGTH = 32;
-+constexpr char PILOTBOTS_NATIVE_VERSION[] = "Pilot Bots 2.1.7 (R1Delta 5.1.1)";
++constexpr char PILOTBOTS_NATIVE_VERSION[] = "Pilot Bots 2.1.8 (R1Delta 5.1.1)";
 +constexpr ptrdiff_t PLAYER_FLAGS_OFFSET = 0x168;
 +
 +// CUserCmd is opaque in the game SDK. These offsets come from Pilot Bots
@@ -275,7 +275,7 @@ index 0000000..b302f1d
 +
 +// These names and defaults are consumed by the original menu and bot scripts.
 +static ConVar pilotbots_pm_bot_count("pm_bot_count", "0", FCVAR_GAMEDLL | FCVAR_HIDDEN,
-+	"Private match: number of Pilot Bots (0-10).");
++	"Private match: number of Pilot Bots (0-11).");
 +static ConVar pilotbots_pm_bot_lethality("pm_bot_lethality", "0", FCVAR_GAMEDLL | FCVAR_HIDDEN,
 +	"Private match: Pilot Bots lethality setting index.");
 +static ConVar pilotbots_delta_bot_fill_target("delta_bot_fill_target", "0", FCVAR_GAMEDLL,

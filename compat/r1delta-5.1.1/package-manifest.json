@@ -1,10 +1,10 @@
 {
-  "port": "Pilot Bots 2.1.7 for R1Delta 5.1.1",
+  "port": "Pilot Bots 2.1.8 for R1Delta 5.1.1",
   "supportedR1DeltaVersion": "5.1.1",
   "r1deltaSourceCommit": "6f9d3ce78f0f9a4f21f191a739813306d487c397",
   "pilotBotsSourceCommit": "58ae751c8211a8d7da2608740968cb61bac71dda",
-  "nativeDllSha256": "CDFD45FBBD8035DE8C5CE2B58B8133272076EE4E39C46B2CCD833AD2089DD25B",
-  "addonTreeSha256": "f338715632abcf2fcaf6e670fe8006e60f8a52558da1754384737717c47342be",
+  "nativeDllSha256": "B355B86826528462ED1A9FAEB19585BBB16A0C625DE3B6B2D170EBC5CE06BAF2",
+  "addonTreeSha256": "c53c17589c39b91a2ac149b5e30b0ea1d1f6d323dd0d88bde438a8084db74f5b",
   "addonInstallPathBase": "game-content",
   "addonRelativePath": "r1\\addons\\PilotBotsCompat",
   "baselineBinarySha256": {
@@ -15,11 +15,11 @@
     "r1delta\\bin_tfo\\launcher.dll": "10B75ABC67EADC02CF0BDCEBAB8BCA1EB76FD241ACA4D5A2A69A125A1B4AA0F6"
   },
   "hashAlgorithm": "SHA-256",
-  "compiledAtUtc": "2026-12-12T21:57:29.9942739Z",
+  "compiledAtUtc": "2026-12-13T02:15:29.0996953Z",
   "compiler": "MSVC v143 x64; Release; C++20",
-  "releaseVersion": "2.1.7-r1delta.5.1.1",
+  "releaseVersion": "2.1.8-r1delta.5.1.1",
   "gameContentTitanfallExeSha256": "6193C3EE12B662D182AAEC31C8AEF917186191D326F35B120C259BA296F4CC48",
-  "r1deltaPatchSha256": "FF4D546BFD9937E581B4076DB6646A8C409AA42E310A71C201BB82D1E12DD93C",
+  "r1deltaPatchSha256": "B0C016068540A4D19AE8C40EFDB19236657A986010BD5ED01647C9CCDB5587EB",
   "status": "runtime-validated",
   "runtimeValidation": {
     "date": "2026-12-12",
@@ -51,5 +51,11 @@
     "knownIssues": [
       "One SERVER script exception was logged: PlayerMelee_ExecutionEndTarget() ran while melee execution target mode was 0. The match and bot activity continued; its gameplay effect was not isolated."
     ]
+  },
+  "updateVerification": {
+    "maximumBotCount": 11,
+    "verification": "static-only",
+    "runtimeTested": false,
+    "previousRuntimeValidationBotCount": 10
   }
 }
