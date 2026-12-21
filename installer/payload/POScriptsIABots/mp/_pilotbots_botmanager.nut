@@ -15,7 +15,7 @@ const BOT_CREATE_MAX_RETRIES = 6
 const BOT_CHECK_INTERVAL = 10.0
 // Private match bot count (pm_bot_count, see ui/menu_mode_select.nut); kept here rather than in
 // _consts.nut so mods that replace _consts.nut don't remove them.
-const BOT_PM_COUNT_MAX = 10
+const BOT_PM_COUNT_MAX = 11
 const BOT_PM_COUNT_DEFAULT = 10	// private matches without the setting applied
 // Captains (Frontier Overhaul, Attrition and Hardpoint): a bot that replaces one of its team's dead bots, one in the whole
 // match at a time. Against the player only when one human is playing (alone against bots): the bots'
@@ -205,10 +205,10 @@ function GetBotFillTarget()
 }
 
 // How many bots the match should have with this many humans. The private match settings
-// (bot_count, 0-10, see the match settings menu; 10 in a private match until set) ask for that many
+// (bot_count, 0-11, see the match settings menu; 10 in a private match until set) ask for that many
 // bots, as long as there's room; outside private matches delta_bot_fill_target fills up to a total of
 // humans + bots. Either way bots are
-// spread over the teams by GetTeamNeedingPlayer, and one slot is always kept open for a human.
+// spread over the teams by GetTeamNeedingPlayer, and a human slot is reserved unless the full count is explicitly selected.
 // slotHumans: humans holding a client slot, including the ones still loading the map and the ones
 // the server is expecting (GetPendingClientsCount); they aren't in GetPlayerArray yet, but a bot
 // can't have their slot.
@@ -223,7 +223,8 @@ function GetDesiredBotCount( humanCount, slotHumans )
 	// With Frontier Overhaul (a single-player modpack) too: the match fills up, 6 vs 6 with one human,
 	// and no slot is kept open for another human to join.
 	local fullFill = "GetRandomPilotName" in getroottable()
-	local reserved = ( GameRules.GetGameMode() == COOPERATIVE || fullFill ) ? 0 : 1
+	local fillLastSlot = IsPrivateMatch() && GetCurrentPlaylistVarInt( "bot_count", -1 ) >= BOT_PM_COUNT_MAX
+	local reserved = ( GameRules.GetGameMode() == COOPERATIVE || fullFill || fillLastSlot ) ? 0 : 1
 	local room = GetCurrentPlaylistVarInt( "max players", 12 ) - reserved - max( humanCount, slotHumans )
 
 	// A private match where the setting was never applied gets the menu's default.

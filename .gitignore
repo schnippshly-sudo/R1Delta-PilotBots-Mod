@@ -3,7 +3,4 @@ build/
 release/
 installer/ferramentas/
 installer/payload/POMotorNativoBots/
-compat/r1delta-5.1.1/build/
-compat/r1delta-5.1.1/release/
-compat/r1delta-5.1.1/payload/native/
 *.pbtmp
