@@ -6,6 +6,8 @@ Based on upstream [3.0.1](https://github.com/lcvb1997/R1Delta-PilotBots-Mod/comm
 - Recognizes R1Delta 5.1.3 in the installer. Other versions still trigger a warning.
 - Keeps the existing 5.1.2 Frontier Overhaul/AllStar compatibility data version-gated.
 
-The owner confirmed upstream 3.0.1 gameplay on 5.1.3. This fork's native module and installer built successfully. Installation and uninstall were checked against a 5.1.3 client copy, and the installer was also run against the live 5.1.3 client without a version warning. The live game loaded the native module and registered its settings. Nine source-level slot-count cases passed. Full 11-bot gameplay and a second match remain unverified.
+The owner confirmed upstream 3.0.1 gameplay on 5.1.3. This fork's native module and installer built successfully. Installation and uninstall were checked against a 5.1.3 client copy, and the installer was also run against the live 5.1.3 client without a version warning. Nine source-level slot-count cases passed.
+
+Live logs showed the module initializing and 11 bots joining Fracture Capture Point, with six on one team and five on the human's team. Bot activity was recorded. The owner reported responsive gameplay and a working second match. The logs did not independently confirm the second match's map or bot count. Angel City Attrition remains unverified in the captured logs.
 
 Close the game and launcher, and uninstall any existing Pilot Bots installation before running this installer.

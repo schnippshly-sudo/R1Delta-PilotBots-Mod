@@ -27,4 +27,4 @@ Run `build.bat` from Windows with Visual Studio C++ desktop tools and Inno Setup
 
 ## Validation
 
-The owner reported upstream 3.0.1 gameplay working on R1Delta 5.1.3. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for validation of this fork. Full 11-bot gameplay still requires an actual host test.
+The owner reported upstream 3.0.1 gameplay working on R1Delta 5.1.3. Live logs for this fork showed 11 bots joining Fracture Capture Point and balanced teams with one human. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the validation details and remaining limits.
